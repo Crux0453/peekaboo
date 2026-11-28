@@ -38,3 +38,17 @@
 ## Security & Configuration Tips
 - Secrets and provider tokens live under `~/.peekaboo` (managed by Tachikoma); never commit credentials or sample keys.
 - Respect permissions flows documented in `docs/permissions.md`; avoid editing derived artifacts—regenerate via the provided scripts instead.
+
+## Credential handling and secret scans
+
+Credentials must come from Vaultwarden or the process environment. Never put real
+credentials or fixed test passwords in source, tests, documentation, logs or commit
+messages. Generate isolated test credentials at runtime. Do not print secret values.
+
+Run the secret gate before every commit, push and deployment. On the managed Mac,
+install it with `~/bin/secret-scan install .`; it preserves existing project gates.
+CI scans the complete current tree, introduced commits and commit messages with
+`.security/scan.sh`. Keep this workflow enabled. Review each finding individually;
+exceptions require an exact fingerprint and a reason. Never suppress an actual
+credential. Revoke exposed credentials and update all consumers; do not rewrite
+Git history or force-push without explicit authorization.

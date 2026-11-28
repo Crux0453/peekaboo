@@ -47,7 +47,7 @@ Without any special configuration:
 ```
 🔒 PRIVACY TEST: Default privacy (will be redacted)
 Email: user@example.com              # Not redacted!
-Token: sk-1234567890abcdef          # Not redacted!
+Token: <generated-at-runtime>          # Not redacted!
 Session: <private>                  # UUID redacted
 Path: <private>                     # File path redacted
 
