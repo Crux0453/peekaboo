@@ -22,3 +22,11 @@ regex = '''(?i)\b[A-Z_]*(?:PASSWORD|PASSWD|PWD)[ \t]*=[ \t]*["']?([A-Za-z0-9!@#%
 secretGroup = 1
 entropy = 0.0
 keywords = ["password", "passwd", "pwd"]
+
+[[rules]]
+id = "hardcoded-database-url-password"
+description = "Festes Passwort in einer Datenbank-URL, auch bei niedriger Entropie"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|amqps?)://[a-z0-9._%+-]+:([^$\s'"@<>{}\\]+)@'''
+secretGroup = 1
+entropy = 0.0
+keywords = ["postgres", "mysql", "mariadb", "mongodb", "redis", "amqp"]
