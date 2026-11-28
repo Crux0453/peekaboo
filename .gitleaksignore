@@ -1,0 +1,3 @@
+
+# Geprüft aa02cf95: Shell-Zuweisung MISSING_KEYS=true nach Prüfung eines Variablennamens, kein API-Key.
+scripts/install-claude-desktop.sh:generic-api-key:131

@@ -1,0 +1,24 @@
+# gitleaks-Konfiguration für alle Repos auf dem Mac Studio (secret-scan, Invariante „Secret-Scan“).
+# Standardregeln + eigene Regel für hart kodierte Passwörter (Anlass: GitGuardian „Generic Password“,
+# eigenapp-website a1bc72d, 05.10.2026 – gitleaks-Standard hatte das nicht erkannt).
+title = "stromwert"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "hardcoded-password"
+description = "Passwort als Literal im Code (Zuweisung, Objekt, Umgebung)"
+regex = '''(?i)\b(?:password|passwort|kennwort|passwd|pwd|pass)\b["']?\s*[:=]\s*["'`]([^"'`\s${}]{1,})["'`]'''
+secretGroup = 1
+entropy = 0.0
+keywords = ["password", "passwort", "kennwort", "passwd", "pwd", "pass"]
+
+[[rules]]
+id = "hardcoded-password-env"
+description = "Passwort in Umgebungs-/Shell-/Konfigurationsdatei (Literal, kein Verweis)"
+path = '''(?i)(\.env[^/]*|\.sh|\.bash|\.zsh|\.ya?ml|\.toml|\.ini|\.conf|Dockerfile|docker-compose[^/]*)$'''
+regex = '''(?i)\b[A-Z_]*(?:PASSWORD|PASSWD|PWD)[ \t]*=[ \t]*["']?([A-Za-z0-9!@#%^&*_+\-.:/]{1,})["']?'''
+secretGroup = 1
+entropy = 0.0
+keywords = ["password", "passwd", "pwd"]
